@@ -1,0 +1,41 @@
+/* VOICE: a calm, precise workbench.
+   IDEA: a tile-setter's bench: a tray of tiles beside the board being laid.
+   PICTURE: the board itself, large, painted directly.
+   COLOUR and TYPE: ink on paper, cobalt for the active tool; Outfit, geometric like the tiles.
+   LAYOUT: toolbar of size + presets, board left, tray right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--ink:light-dark(#111216,#ececf0);--mute:light-dark(#62646d,#9a9ca6);--line:light-dark(#e3e4e8,#2a2c33);--card:light-dark(#f5f5f7,#17181d);--acc:light-dark(#1d3fd6,#7c95ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px)}.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0 0 4px;font-weight:800}
+h3{font-size:15px;margin:0 0 8px;font-weight:600}
+p{margin:0;color:var(--mute)}
+button,select{font:600 15px Outfit,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.on,button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=number]{font:600 16px Outfit,sans-serif;width:76px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:18px 0}
+.fld{display:grid;gap:2px;font-size:13px;color:var(--mute)}.fld .x{display:flex;gap:6px;align-items:center;color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(16px,2.5vw,32px);align-items:start}
+.board{display:flex;justify-content:center;align-items:flex-start;background:var(--card);border-radius:12px;padding:clamp(10px,2vw,24px);min-height:320px}
+#b{display:block;max-width:100%;max-height:78vh;box-shadow:0 1px 0 var(--line),0 8px 30px -12px rgba(0,0,0,.35);touch-action:none;cursor:crosshair}
+.tray{display:grid;gap:20px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tools button{padding:0 4px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tiles button{padding:4px;aspect-ratio:1;min-height:0;height:auto}.tiles svg{width:100%;height:100%;display:block}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.grp{flex-basis:100%;height:6px}.sw button{width:40px;min-height:40px;padding:0;overflow:hidden;border-width:2px}
+.pick{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px}.pick label{display:flex;gap:8px;align-items:center}
+.pick input{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg)}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:40px}.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+#status{font-size:14px;color:var(--acc);min-height:20px}
+textarea{width:100%;height:90px;font:12px ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;display:none}
+.keys{font-size:13px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.board{min-height:0}.tiles{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.acts button.dl{flex:1 1 auto}
+

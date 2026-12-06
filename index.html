@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="description" content="Truchet Grid: lay out smooth Truchet tiles on an n by m grid.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truchet Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<section class="band"><div class="wrap">
+<h1>Truchet Grid</h1>
+<div class="bar">
+  <div class="fld">Grid size<div class="x"><input id="cols" type="number" min="1" max="60" value="10" aria-label="Columns"> × <input id="rows" type="number" min="1" max="60" value="8" aria-label="Rows"></div></div></div>
+<div class="main">
+  <div><div class="board"><svg id="b" role="img" aria-label="Tile board"></svg></div>
+    <div class="fld" style="margin-top:14px">Presets<div class="presets" id="presets"></div></div></div>
+  <aside class="tray">
+    <div><h3>Tool</h3><div class="tools" id="tools"></div></div>
+    <div><h3>Tile <span id="tname" style="color:var(--mute);font-weight:400"></span></h3><div class="tiles" id="tiles"></div></div>
+    <div><h3>Colours <span id="pname" style="color:var(--mute);font-weight:400"></span></h3><div class="sw" id="sw"></div>
+      <div class="pick"><label><input type="color" id="ink"> Lines</label><label><input type="color" id="paper"> Background</label><button id="swap" style="min-height:36px">Invert colours</button></div></div>
+    <div><label class="chk"><input id="grid" type="checkbox" checked> Show grid lines</label>
+      <label class="chk"><input id="emptyMark" type="checkbox" checked> Mark empty cells</label></div>
+    <div class="acts"><button id="undo">Undo</button><button id="redo">Redo</button><button id="copy">Copy SVG</button></div>
+    <div class="acts"><button class="pri dl" id="dlsvg">Download SVG</button><button class="pri dl" id="dlpng">Download PNG</button></div>
+    <div id="status" aria-live="polite"></div><textarea id="out" readonly aria-label="SVG code"></textarea>
+    <p class="keys">Shortcuts: R rotates the brush, 1–7 picks a family, P/T/C/D switch tools (paint, rotate, cycle, random), I inverts the colours. Cycle: click steps through all 15 tiles, Shift-click steps back, Ctrl+Z undo. Right-click a cell to rotate it.</p>
+  </aside>
+</div>
+</div></section>
+<script src="tiles.js"></script>
+<script src="app.js"></script>
+</body></html>
